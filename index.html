@@ -4,108 +4,172 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday, Adnan ❤️</title>
+<title>Happy Birthday, Adnan!</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;background:#24252b;color:#fff;text-align:center}
-.screen{min-height:100vh;display:none;flex-direction:column;justify-content:center;align-items:center;padding:28px 20px;position:relative;overflow:hidden}
+body{
+ margin:0;background:#dedede;color:#333;
+ font-family:Georgia,serif;text-align:center;
+}
+.screen{
+ display:none;min-height:100vh;padding:35px 22px;
+ align-items:center;justify-content:center;flex-direction:column;
+ background:linear-gradient(145deg,#f5f5f5,#d4d4d4);
+ animation:fade .7s ease;
+}
 .screen.active{display:flex}
-h1{font-size:clamp(32px,8vw,52px);color:#f4d9b5}
-h2{color:#f4d9b5;font-size:29px}
-p{font-size:18px;line-height:1.8;max-width:520px}
-button{border:0;border-radius:30px;padding:14px 27px;background:#d6b38a;color:#29252a;font-size:16px;margin:12px;cursor:pointer}
-button:hover{background:#fff}
-.cat{font-size:65px;margin:12px}
-.small{color:#d9c7b1}
-#fireworks{position:fixed;inset:0;pointer-events:none;z-index:5}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+h1{font-size:clamp(32px,8vw,52px);margin:12px}
+h2{font-size:clamp(25px,6vw,36px)}
+p{font-size:18px;line-height:1.8;max-width:620px}
+.small{font-size:14px;color:#777}
+.art{font-size:75px;margin:18px}
+button{
+ border:0;border-radius:30px;padding:14px 27px;
+ background:#444;color:white;font-size:16px;
+ margin:10px;cursor:pointer;
+ box-shadow:0 5px 15px #0002;
+}
+button:hover{background:#222}
+.card{
+ max-width:650px;width:100%;padding:28px 22px;
+ border-radius:22px;background:#ffffffbd;
+ box-shadow:0 8px 30px #0001;
+}
+.letter{text-align:left}
+.letter p{font-size:17px}
+.choice{display:block;width:min(100%,400px);margin:9px auto}
+#fireworks{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:5;
+}
+#count{font-size:90px;font-weight:bold}
 </style>
 </head>
 <body>
+
 <canvas id="fireworks"></canvas>
 
-<section class="screen active" id="s0">
-<div class="cat">🐧💕🐧</div>
-<h1>Happy Birthday, my love</h1>
-<p>I've made something special for you, Adnan.</p>
-<p class="small">A little surprise, made with lots of love.</p>
-<button onclick="next(1)">Begin your surprise ✨</button>
+<!-- PAGE 1 -->
+<section class="screen active" id="page1">
+ <div class="art">🐧💕🐧</div>
+ <p class="small">A little surprise made with love</p>
+ <h1>Happy Birthday, my love</h1>
+ <p>For my favourite human, Adnan.</p>
+ <button onclick="showPage(2)">Begin your surprise ✨</button>
 </section>
 
-<section class="screen" id="s1">
-<h1>Are you ready?</h1>
-<p>Before we begin, I want you to know that today is all about you.</p>
-<div class="cat">🐱💗🐱</div>
-<button onclick="next(2)">I'm ready ❤️</button>
+<!-- PAGE 2 -->
+<section class="screen" id="page2">
+ <div class="art">🐱💗🐱</div>
+ <h1>Something special awaits...</h1>
+ <p>So, Adnan, are you ready for a little journey filled with memories, laughter and surprises?</p>
+ <button onclick="startCountdown()">I'm ready! 💌</button>
 </section>
 
-<section class="screen" id="s2">
-<h1 id="count">10</h1>
-<p>Get ready for your birthday magic!</p>
+<!-- COUNTDOWN -->
+<section class="screen" id="countPage">
+ <p>A little moment before your celebration...</p>
+ <div id="count">10</div>
+ <h2>Get ready, birthday boy!</h2>
 </section>
 
-<section class="screen" id="s3">
-<h1>HAPPY BIRTHDAY! 🎂</h1>
-<div class="cat">🎆🎇🎆</div>
-<p>Happy birthday, my favourite human!</p>
-<button onclick="next(4)">Continue 💌</button>
+<!-- BIRTHDAY CELEBRATION -->
+<section class="screen" id="birthday">
+ <div class="art">🎉🎂🎊</div>
+ <h1>HAPPY BIRTHDAY!</h1>
+ <h2>Adnan, my love ❤️</h2>
+ <p>May your day be as wonderful as the happiness you bring.</p>
+ <button onclick="showPage(3)">Continue 💗</button>
 </section>
 
-<section class="screen" id="s4">
-<h2>To my Adnan, my jaan ❤️</h2>
-<p>Adnan, meri jaan, sweetheart, my sweet cupcake, Honey, my babyyy and my cute Bude Admi...</p>
-<p>I wish I could put into words how special you are to me. From our endless conversations to all our teasing and little memories, every moment has a place in my heart.</p>
-<button onclick="next(5)">Next ❤️</button>
+<!-- PAGE 3 -->
+<section class="screen" id="page3">
+ <div class="art">🐼💞🐼</div>
+ <h1>A little trip down memory lane</h1>
+ <div class="card">
+ <p>Remember when we used to talk day and night, without ever running out of things to say?</p>
+ <p>All those silly conversations, endless teasing and little moments that became such beautiful memories...</p>
+ <p>Sometimes the simplest moments become the ones we remember the most.</p>
+ </div>
+ <button onclick="showPage(4)">Next memory →</button>
 </section>
 
-<section class="screen" id="s5">
-<h2>Our little world 🥹</h2>
-<div class="cat">🐼💕🐼</div>
-<p>I miss those days when we could talk day and night, laugh over silly things and tease each other endlessly.</p>
-<p>Every time we meet, it becomes a memory I want to keep forever.</p>
-<button onclick="next(6)">One more thing 💗</button>
+<!-- PAGE 4 -->
+<section class="screen" id="page4">
+ <div class="art">🐧🌷🐧</div>
+ <h1>Things I appreciate about you</h1>
+ <div class="card">
+ <p>Your determination, the way you work towards your dreams, and the effort you put into building your future.</p>
+ <p>I hope you never stop believing in yourself. You have so much ahead of you, and I hope life brings you beautiful opportunities.</p>
+ </div>
+ <button onclick="showPage(5)">Keep going →</button>
 </section>
 
-<section class="screen" id="s6">
-<h2>A little reminder</h2>
-<p>I know you're working hard for your dreams and building your future. I'm proud of your determination.</p>
-<p>Never forget to enjoy the little moments along the way. You deserve happiness, success and all the beautiful things life has to offer.</p>
-<button onclick="next(7)">Continue ✨</button>
+<!-- PAGE 5: LETTER -->
+<section class="screen" id="page5">
+ <div class="card letter">
+ <h1 style="text-align:center">A letter for you 💌</h1>
+ <p>Dear Adnan, meri jaan, sweetheart, my sweet cupcake, Honey, my babyyy and my favourite Bude Admi,</p>
+ <p>Happy Birthday! ❤️</p>
+ <p>I sometimes struggle to put my feelings into words, but today I want to remind you how much you mean to me.</p>
+ <p>From our endless conversations to our silly teasing, from laughing over the smallest things to the memories of meeting each other, every little moment has its own special place in my heart.</p>
+ <p>I miss those times when we could talk for hours and somehow still have a thousand more things to say. I hope we keep making beautiful memories together.</p>
+ <p>I know you have big dreams and you're working hard for your future. I genuinely hope you achieve everything you've been wishing for. Keep going, and don't forget to enjoy the little moments along the way.</p>
+ <p>And please don't think your birthday means I'll stop teasing you. You are still my favourite person to annoy! There are plenty more silly jokes, laughter and playful moments waiting for us.</p>
+ <p>I'm grateful to Allah for bringing beautiful people into my life, and I'm grateful for the memories we've made.</p>
+ <p>May Allah bless you with happiness, good health, success, peace and everything good your heart wishes for.</p>
+ <p>Keep smiling, keep dreaming and keep being you.</p>
+ <p style="text-align:right">With lots of wishes,<br>Your favourite troublemaker 💗</p>
+ </div>
+ <button onclick="showPage(6)">One more thing... →</button>
 </section>
 
-<section class="screen" id="s7">
-<h2>A blessing in my life</h2>
-<p>You're one of the beautiful blessings Allah has brought into my life. I'm grateful for you, for our memories and for everything we've shared.</p>
-<p>I love you deeply, Adnan. ❤️</p>
-<button onclick="next(8)">Birthday quiz! 🎀</button>
+<!-- PAGE 6 -->
+<section class="screen" id="page6">
+ <div class="art">🐱🌸🐱</div>
+ <h1>Our little world</h1>
+ <div class="card">
+ <p>A world made of silly jokes, random conversations, teasing, laughter and memories.</p>
+ <p>And yes, a certain someone who deserves to be teased a little extra!</p>
+ <p>Here's to more happy moments and new memories.</p>
+ </div>
+ <button onclick="showPage(7)">Let's play a game! 🎮</button>
 </section>
 
-<section class="screen" id="s8">
-<h2>Birthday Quiz 🎂</h2>
-<p>Who loves teasing Adnan the most?</p>
-<button onclick="answer('Obviously you! 😂❤️')">Me, obviously!</button>
-<button onclick="answer('Nice try! It is YOU! 😂')">Someone else!</button>
-<p id="answer"></p>
-<button onclick="next(9)">Final surprise 💌</button>
+<!-- QUIZ -->
+<section class="screen" id="page7">
+ <div class="card">
+ <p class="small">THE BIRTHDAY CHALLENGE</p>
+ <h1>How well do you know us? 💗</h1>
+ <p id="quizQuestion">Question 1</p>
+ <div id="quizOptions"></div>
+ <p id="quizFeedback"></p>
+ <button id="quizNext" style="display:none" onclick="nextQuestion()">Next question →</button>
+ </div>
 </section>
 
-<section class="screen" id="s9">
-<div class="cat">🐧💞🐧</div>
-<h1>Happy Birthday, Bude Admi!</h1>
-<p>Keep dreaming, keep smiling and keep being you.</p>
-<p>May Allah bless you with endless happiness, success and peace.</p>
-<h2>Forever wishing you the best. ❤️</h2>
-<p class="small">Made with love, just for you.</p>
+<!-- FINAL PAGE -->
+<section class="screen" id="page8">
+ <div class="art">🐼🎂💕🐼</div>
+ <h1>One last wish...</h1>
+ <div class="card">
+ <p>May this new chapter of your life be filled with reasons to smile, dreams coming true and countless beautiful moments.</p>
+ <h2>Happy Birthday once again, Adnan! ❤️</h2>
+ <p>Never forget how special this day is. Enjoy every moment!</p>
+ </div>
+ <p class="small">Made with care, just for you.</p>
 </section>
 
 <script>
-function next(n){
+function showPage(n){
  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
- document.getElementById('s'+n).classList.add('active');
- if(n===2) countdown();
- if(n===3) fireworks();
+ document.getElementById('page'+n).classList.add('active');
 }
-function answer(t){document.getElementById('answer').textContent=t;}
-function countdown(){
+
+function startCountdown(){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById('countPage').classList.add('active');
  let n=10;
  document.getElementById('count').textContent=n;
  let timer=setInterval(()=>{
@@ -113,36 +177,134 @@ function countdown(){
   document.getElementById('count').textContent=n;
   if(n<=0){
    clearInterval(timer);
-   next(3);
+   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+   document.getElementById('birthday').classList.add('active');
+   launchFireworks();
   }
  },1000);
 }
-function fireworks(){
- const c=document.getElementById('fireworks');
- const ctx=c.getContext('2d');
- c.width=innerWidth;c.height=innerHeight;
- let particles=[];
- for(let i=0;i<180;i++){
-  let a=Math.random()*Math.PI*2;
-  let speed=Math.random()*7+2;
-  particles.push({x:c.width/2,y:c.height/2,
-  vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
-  life:100,color:`hsl(${Math.random()*360},100%,65%)`});
- }
- function draw(){
-  ctx.clearRect(0,0,c.width,c.height);
-  particles.forEach(p=>{
-   p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;
-   ctx.globalAlpha=Math.max(0,p.life/100);
-   ctx.fillStyle=p.color;
-   ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();
-  });
-  ctx.globalAlpha=1;
-  particles=particles.filter(p=>p.life>0);
-  if(particles.length)requestAnimationFrame(draw);
- }
- draw();
+
+/* COLOURFUL FIREWORKS */
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+let particles=[];
+let fireworkRunning=false;
+const colours=['#ff1744','#ff9100','#ffea00','#00e676',
+ '#00b0ff','#651fff','#f500d4','#ffffff','#ff4081'];
+
+function resizeCanvas(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
 }
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+function burst(){
+ let x=Math.random()*canvas.width;
+ let y=Math.random()*canvas.height*.65;
+ let colour=colours[Math.floor(Math.random()*colours.length)];
+ for(let i=0;i<65;i++){
+  let angle=Math.PI*2*i/65;
+  let speed=1+Math.random()*5;
+  particles.push({
+   x,y,vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:65+Math.random()*30,
+   colour
+  });
+ }
+}
+
+function launchFireworks(){
+ if(fireworkRunning)return;
+ fireworkRunning=true;
+ let bursts=0;
+ let interval=setInterval(()=>{
+  burst();
+  if(Math.random()>.4)burst();
+  bursts++;
+  if(bursts>24){
+   clearInterval(interval);
+   setTimeout(()=>{fireworkRunning=false},3000);
+  }
+ },300);
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach((p,i)=>{
+  p.x+=p.vx;p.y+=p.vy;
+  p.vy+=.025;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/90);
+  ctx.fillStyle=p.colour;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,3,0,Math.PI*2);
+  ctx.fill();
+  if(p.life<=0)particles.splice(i,1);
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animate);
+}
+animate();
+
+/* FIVE-QUESTION BIRTHDAY QUIZ */
+const questions=[
+ {
+  q:"1. Who loves teasing Adnan the most?",
+  a:["Me, obviously! 😌","The neighbour's cat 🐱"],
+  feedback:"Obviously, the official troublemaker!"
+ },
+ {
+  q:"2. What do we have the most of?",
+  a:["Silly conversations and laughter 😂","Serious meetings only 📚"],
+  feedback:"Those silly conversations deserve their own award!"
+ },
+ {
+  q:"3. What should Adnan never stop doing?",
+  a:["Working towards his dreams 🌟","teasing Sofiya for the whole lifetime"],
+  feedback:"Keep chasing those dreams, birthday boy!"
+ },
+ {
+  q:"4. What is waiting for us in the future?",
+  a:["More memories and laughter 💗","A lifetime of boring silence 😴"],
+  feedback:"Here's to many more beautiful memories!"
+ },
+ {
+  q:"5. Who deserves the biggest birthday celebration?",
+  a:["Adnan, of course! 🎂","The birthday cake 🍰"],
+  feedback:"The birthday boy wins... but the cake gets a little attention too!"
+ }
+];
+
+let questionIndex=0;
+function loadQuestion(){
+ let q=questions[questionIndex];
+ document.getElementById('quizQuestion').textContent=q.q;
+ document.getElementById('quizFeedback').textContent='';
+ document.getElementById('quizNext').style.display='none';
+ let box=document.getElementById('quizOptions');
+ box.innerHTML='';
+ q.a.forEach(answer=>{
+  let b=document.createElement('button');
+  b.className='choice';
+  b.textContent=answer;
+  b.onclick=()=>{
+   box.querySelectorAll('button').forEach(btn=>btn.disabled=true);
+   document.getElementById('quizFeedback').textContent=q.feedback;
+   document.getElementById('quizNext').style.display='inline-block';
+  };
+  box.appendChild(b);
+ });
+}
+function nextQuestion(){
+ questionIndex++;
+ if(questionIndex<questions.length){
+  loadQuestion();
+ }else{
+  showPage(8);
+ }
+}
+loadQuestion();
 </script>
 </body>
 </html>
