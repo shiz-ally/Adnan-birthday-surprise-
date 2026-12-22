@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#25272a"><title>Happy Birthday, my love</title>
+<style>
+:root{--bg:#25272a;--silver:#d5d7dc;--ivory:#f3f0eb;--muted:#b7bbc1;--line:#ffffff38}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ivory);font-family:Georgia,'Times New Roman',serif}
+.scene{min-height:100svh;display:none;place-items:center;padding:30px 22px;position:relative;overflow:auto;background:radial-gradient(ellipse at 50% 12%,#ffffff16,transparent 48%),linear-gradient(145deg,#292b2f,#202225)}
+.scene.active{display:grid;animation:fade .65s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.inner{width:min(720px,100%);text-align:center;position:relative}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--silver)}
+h1{font-size:clamp(2.8rem,10vw,5.6rem);line-height:1.08;font-weight:400;margin:20px 0}h2{font-size:clamp(2rem,7vw,3.6rem);line-height:1.15;font-weight:400;margin:16px 0}
+p{color:#d7d5d2;line-height:1.75;font-size:clamp(1rem,2.7vw,1.15rem)}.lead{max-width:550px;margin:0 auto 26px}.rule{height:1px;width:72px;margin:25px auto;background:linear-gradient(90deg,transparent,var(--silver),transparent)}
+button{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #d7d9df;border-radius:30px;padding:14px 24px;background:linear-gradient(135deg,#e0e1e4,#aeb2b9);color:#242629;cursor:pointer;margin-top:20px}
+button:focus-visible{outline:2px solid white;outline-offset:4px}.ghost{background:transparent;color:var(--ivory);border-color:var(--line)}
+#number{font-size:clamp(6rem,24vw,10rem);color:var(--silver);margin:8px 0}
+.card{background:#f0ece6;color:#34363a;padding:clamp(22px,5vw,42px);text-align:left;border-radius:4px;box-shadow:0 20px 55px #0003}.card p{color:#414348;font-size:1rem;line-height:1.7;margin:0 0 15px}
+.animals{font-size:clamp(3rem,11vw,5rem);margin:20px 0;letter-spacing:.2em}.animal{display:inline-block;animation:bob 2.7s ease-in-out infinite}.animal:nth-child(2){animation-delay:.5s}.animal:nth-child(3){animation-delay:1s}@keyframes bob{50%{transform:translateY(-9px)}}
+.options{display:grid;gap:10px;margin:22px auto;max-width:520px}.option{width:100%;margin:0;text-align:left;background:#ffffff0a;color:var(--ivory);border:1px solid var(--line);letter-spacing:0;text-transform:none;font:16px Georgia,serif;border-radius:5px}.option.chosen{background:#ffffff24;border-color:var(--silver)}
+#quizFeedback{min-height:26px;color:#e0c9c7;font-style:italic}.hidden{display:none!important}.small{font:11px Arial,sans-serif;letter-spacing:.12em;color:var(--muted)}
+/* Decorative screen animation only — no real fireworks or sound. */
+.fireworks{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.burst{position:absolute;width:9px;height:9px;border-radius:50%;opacity:0;
+ background:radial-gradient(circle,#fff 0 8%,#e4d7bd 18%,#c5c9d2 34%,transparent 70%);
+ box-shadow:0 0 18px 5px #d8dce588;animation:burst 2.8s ease-out infinite}
+.burst:before,.burst:after{content:"";position:absolute;inset:-42px;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,transparent 0deg 9deg,#e0d4bd 10deg 11deg,transparent 12deg 20deg);
+ mask:radial-gradient(circle,transparent 0 18%,#000 22% 27%,transparent 31% 100%);
+}
+.burst:after{transform:rotate(12deg) scale(.72);opacity:.7}
+.burst:nth-child(1){left:17%;top:25%;animation-delay:.1s}
+.burst:nth-child(2){left:78%;top:30%;animation-delay:.8s}
+.burst:nth-child(3){left:50%;top:16%;animation-delay:1.5s}
+.burst:nth-child(4){left:28%;top:72%;animation-delay:2.1s}
+.burst:nth-child(5){left:84%;top:72%;animation-delay:1.2s}
+@keyframes burst{0%{transform:scale(.1);opacity:0}12%{opacity:.95}75%{transform:scale(2.7);opacity:.65}100%{transform:scale(3.2);opacity:0}}
+.scene#s2 .inner{z-index:1}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style></head>
+<body>
+<section class="scene active" id="s0"><div class="inner"><div class="eyebrow">A little something made just for you</div><div class="rule"></div><h2>Hey Adnan…</h2><p class="lead">Someone has a little surprise for you. Take a breath, get comfortable, and let the birthday magic begin.</p><button onclick="startCountdown()">Begin your surprise</button></div></section>
+<section class="scene" id="s1"><div class="inner"><div class="eyebrow">Get ready, Adnan</div><div id="number">10</div><p class="small">A little birthday magic is coming…</p></div></section>
+<section class="scene" id="s2"><div class="fireworks" aria-hidden="true"><i class="burst"></i><i class="burst"></i><i class="burst"></i><i class="burst"></i><i class="burst"></i></div><div class="inner"><div class="eyebrow">Today is all about you</div><h1>Happy Birthday,<br>my love ❤️</h1><div class="rule"></div><p class="lead">To more happiness, beautiful memories, big dreams and little reasons to smile.</p><button onclick="go(3)">Continue your surprise</button></div></section>
+<section class="scene" id="s3"><div class="inner"><div class="eyebrow">Little moments, big memories</div><h2>Our favourite kind of chaos</h2><div class="animals"><span class="animal">🐧</span><span class="animal">🐼</span><span class="animal">🐱</span></div><p class="lead">From talking for hours to teasing each other over the silliest things, it's the little moments that make the best memories.</p><div class="rule"></div><p>Some memories don't need a photograph to stay special. They live in the stories we tell, the laughter we remember, and the moments we keep close.</p><button onclick="go(4)">There's a letter for you</button></div></section>
+<section class="scene" id="s4"><div class="inner"><div class="eyebrow">A few words from me to you</div><h2>A little birthday letter</h2><div class="card">
+<p><strong>To my Adnan, my jaan, my sweetheart ❤️</strong></p>
+<p>Happy Birthday, my babyyy! ❤️</p>
+<p>You know, we've shared so many beautiful moments together. From talking continuously, day and night, to teasing each other over the silliest things, and making our meetings so incredibly special. We've laughed, enjoyed ourselves and created memories that I'll always cherish.</p>
+<p>And listen, next time we meet, nobody is going to save you from me! 😈 I'm going to bite you, tickle you until you can't stop laughing, and probably annoy you more than ever. So consider this your little warning! 😂❤️</p>
+<p>I know you're focusing on your career and working hard towards your dreams, and I'm genuinely happy to see you doing that. I want you to achieve everything your heart wishes for. But sweetheart, while you're busy building your future, don't forget to make time for your own personal life too. Remember, there's someone who will always be waiting to hear about your day, share little moments with you and annoy you whenever she gets the chance. 🤭</p>
+<p>Adnan, you're one of the most precious blessings Allah has sent into my life. I genuinely thank Him for bringing you into my world. Having you as a part of my life is something I'll always be grateful for.</p>
+<p>I hope this new year of your life brings you endless happiness, success, peace and everything you've been praying for.</p>
+<p>And lastly, never forget how much I love you. My love for you has no limits, and no matter how many different ways I try to express it, words will never be enough.</p>
+<p>Happy Birthday once again, meri jaan. Stay blessed, keep smiling and never stop being my favourite person to annoy. ❤️</p>
+<p><strong>With lots of love,<br>Your very own Troublemaker. 😈💕</strong></p></div><button onclick="go(5)">Let's see if you know me…</button></div></section>
+<section class="scene" id="s5"><div class="inner"><div class="eyebrow">A tiny birthday challenge</div><h2>How well do you know your Troublemaker?</h2><p id="qCount" class="small">Question 1 of 5</p><h3 id="question" style="font-weight:400;font-size:1.4rem"></h3><div class="options" id="options"></div><p id="quizFeedback" aria-live="polite"></p><button id="next" disabled onclick="nextQuestion()">Next question</button></div></section>
+<section class="scene" id="s6"><div class="inner"><div class="eyebrow">One last thing…</div><div class="rule"></div><h2>SURPRISEEEEE! 😈</h2><p class="lead">Adnan, did you really think that was all?<br><br>Well, congratulations! You've officially completed your birthday surprise.<br><br>And guess what, <strong>BUDE ADMI, you're officially 23 YEARS OLD!</strong> 😂🎂<br><br>Your reward? Unlimited love, lifetime teasing and one extremely annoying girl who has absolutely no plans of letting you enjoy a peaceful day. 😂<br><br>Now go enjoy your birthday, Mr. Handsome.<br><br>And don't forget... I'm still your favourite notification. 🤭❤️</p><div class="rule"></div><div class="small">Made with love, and a little mischief ✦</div></div></section>
+<script>
+let current=0, timer=null;
+function go(n){document.getElementById('s'+current).classList.remove('active');current=n;document.getElementById('s'+current).classList.add('active');window.scrollTo(0,0)}
+function startCountdown(){go(1);let n=10;const el=document.getElementById('number');el.textContent=n;if(timer)clearInterval(timer);timer=setInterval(()=>{n--;el.textContent=n;if(n<=0){clearInterval(timer);timer=null;go(2)}},1000)}
+const qs=[
+["What is my favourite thing to do with you?",["Talk for hours.","Tease you endlessly.","Annoy you.","All of the above."]],
+["What happens when we meet next time?",["I'll behave nicely.","I'll annoy you.","I'll tickle you until you surrender.","You'll regret underestimating me."]],
+["Which nickname might I use for you?",["Sweetheart","My sweet cupcake","Meri jaan","All of these."]],
+["What's my favourite kind of attention?",["Expensive gifts.","Long conversations and little moments.","Fancy surprises.","Being spoiled."]],
+["What's your biggest challenge in life?",["Your career.","Keeping up with my teasing.","Surviving my tickle attacks.","All three."]]
+];let qi=0,answered=false;
+function renderQuestion(){answered=false;document.getElementById('next').disabled=true;document.getElementById('next').textContent=qi===4?"Finish the quiz":"Next question";document.getElementById('qCount').textContent=`Question ${qi+1} of 5`;document.getElementById('question').textContent=qs[qi][0];document.getElementById('quizFeedback').textContent="";const wrap=document.getElementById('options');wrap.innerHTML="";qs[qi][1].forEach((a,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+". "+a;b.onclick=()=>{if(answered)return;answered=true;b.classList.add('chosen');document.getElementById('quizFeedback').textContent="I'll accept that answer… for now. 🤭";document.getElementById('next').disabled=false};wrap.appendChild(b)})}
+function nextQuestion(){if(!answered)return;if(qi<4){qi++;renderQuestion()}else{go(6)}}renderQuestion();
+</script></body></html>
